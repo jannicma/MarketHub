@@ -37,9 +37,9 @@ struct CandlesController: RouteCollection {
         if let end = end {
             query.filter(\.$timestamp <= end)
         }
-        if let origin = origin {
-            query.filter(\.$origin == origin)
-        }
+
+        query.filter(\.$origin == origin)
+
         if let limit = limit {
             query.limit(limit)  //TODO: Limit should compute the relative start/end timestamp if only one is provided
         }

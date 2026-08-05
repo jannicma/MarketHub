@@ -38,6 +38,7 @@ final class DatabaseCandle: Model, @unchecked Sendable {
     @Field(key: "volume")
     var volume: Double
 
+    init() {}
 
     init(symbol: String, timestamp: Date, origin: String, timeframe: String, open: Double, high: Double, low: Double, close: Double, volume: Double) {
         self.symbol = symbol

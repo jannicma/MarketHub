@@ -11,3 +11,4 @@ db.sqlite
 !.env.example
 default.profraw
 Package.resolved
+.zed/
