@@ -1,6 +1,10 @@
 # MarketHub
 
-💧 A project built with the Vapor web framework.
+MarketHub is a swift vapor server app, which will update a PostgreSQL Database with all the cryptocurrencies defined in the Symbols.config file. 
+It then continuously updates the database with these symbols, and provides a REST API for querying the data.
+
+## Dev Guidelines
+In this project i do not accept any LLM generated code. I am allowed to use AI for help, but never to generate code. Autocompletions are accepted.
 
 ## Getting Started
 
@@ -18,10 +22,3 @@ To execute tests, use the following command:
 ```bash
 swift test
 ```
-
-### See more
-
-- [Vapor Website](https://vapor.codes)
-- [Vapor Documentation](https://docs.vapor.codes)
-- [Vapor GitHub](https://github.com/vapor)
-- [Vapor Community maintained packages](https://github.com/vapor-community)
