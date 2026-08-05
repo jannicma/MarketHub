@@ -39,18 +39,31 @@ final class DatabaseCandle: Model, @unchecked Sendable {
     var volume: Double
 
 
-    init() { }
+    init(symbol: String, timestamp: Date, origin: String, timeframe: String, open: Double, high: Double, low: Double, close: Double, volume: Double) {
+        self.symbol = symbol
+        self.timestamp = timestamp
+        self.origin = origin
+        self.timeframe = timeframe
+        self.open = open
+        self.high = high
+        self.low = low
+        self.close = close
+        self.volume = volume
+    }
 
-    init(candle: Candle) {
-        self.symbol = candle.symbol
-        self.timestamp = candle.timestamp
-        self.origin = candle.origin
-        self.timeframe = candle.timeframe
-        self.open = candle.open
-        self.high = candle.high
-        self.low = candle.low
-        self.close = candle.close
-        self.volume = candle.volume
+
+    convenience init(candle: Candle) {
+        self.init(
+            symbol: candle.symbol,
+            timestamp: candle.timestamp,
+            origin: candle.origin,
+            timeframe: candle.timeframe,
+            open: candle.open,
+            high: candle.high,
+            low: candle.low,
+            close: candle.close,
+            volume: candle.volume
+        )
     }
 
     func toModel() -> Candle {
