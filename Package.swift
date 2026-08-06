@@ -28,6 +28,12 @@ let package = Package(
             ],
             swiftSettings: swiftSettings
         ),
+        .executableTarget(
+            name: "MockCandleGenerator",
+            dependencies: [
+                .target(name: "MarketHub")
+            ]
+        ),
         .testTarget(
             name: "MarketHubTests",
             dependencies: [
