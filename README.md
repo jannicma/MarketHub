@@ -22,3 +22,7 @@ To execute tests, use the following command:
 ```bash
 swift test
 ```
+
+## Database Development
+
+See [DATABASE.md](DATABASE.md) for the PostgreSQL container workflow, migrations, testing lifecycle, debugging, resets, backups, and production direction.

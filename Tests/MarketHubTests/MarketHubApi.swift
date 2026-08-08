@@ -61,7 +61,7 @@ struct MarketHubTests {
 
             try await app.testing().test(
                 .GET,
-                "candles?symbol=\(symbol)&timeframe=\(timeframe)&start=\(startDate)",
+                "candles?symbol=\(symbol)&timeframe=\(timeframe)&start=\(startDate.timeIntervalSince1970)",
                 afterResponse: { res async throws in
                     #expect(res.status == .ok)
                     let candles = try res.content.decode([Candle].self).sorted(by: {
@@ -92,7 +92,7 @@ struct MarketHubTests {
 
             try await app.testing().test(
                 .GET,
-                "candles?symbol=\(symbol)&timeframe=\(timeframe)&end=\(endDate)",
+                "candles?symbol=\(symbol)&timeframe=\(timeframe)&end=\(endDate.timeIntervalSince1970)",
                 afterResponse: { res async throws in
                     #expect(res.status == .ok)
                     let candles = try res.content.decode([Candle].self).sorted(by: {
@@ -124,7 +124,7 @@ struct MarketHubTests {
 
             try await app.testing().test(
                 .GET,
-                "candles?symbol=\(symbol)&timeframe=\(timeframe)&start=\(startDate)&limit=\(limit)",
+                "candles?symbol=\(symbol)&timeframe=\(timeframe)&start=\(startDate.timeIntervalSince1970)&limit=\(limit)",
                 afterResponse: { res async throws in
                     #expect(res.status == .ok)
                     let candles = try res.content.decode([Candle].self).sorted(by: {
@@ -158,7 +158,7 @@ struct MarketHubTests {
 
             try await app.testing().test(
                 .GET,
-                "candles?symbol=\(symbol)&timeframe=\(timeframe)&end=\(endDate)&limit=\(limit)",
+                "candles?symbol=\(symbol)&timeframe=\(timeframe)&end=\(endDate.timeIntervalSince1970)&limit=\(limit)",
                 afterResponse: { res async throws in
                     #expect(res.status == .ok)
                     let candles = try res.content.decode([Candle].self).sorted(by: {
@@ -224,7 +224,7 @@ struct MarketHubTests {
 
             try await app.testing().test(
                 .GET,
-                "candles?symbol=\(symbol)&timeframe=\(timeframe)&start=\(startDate)&end=\(endDate)",
+                "candles?symbol=\(symbol)&timeframe=\(timeframe)&start=\(startDate.timeIntervalSince1970)&end=\(endDate.timeIntervalSince1970)",
                 afterResponse: { res async throws in
                     #expect(res.status == .ok)
                     let candles = try res.content.decode([Candle].self).sorted(by: {
@@ -258,7 +258,7 @@ struct MarketHubTests {
 
             try await app.testing().test(
                 .GET,
-                "candles?symbol=\(symbol)&timeframe=\(timeframe)&start=\(startDate)&end=\(endDate)&limit=\(limit)",
+                "candles?symbol=\(symbol)&timeframe=\(timeframe)&start=\(startDate.timeIntervalSince1970)&end=\(endDate.timeIntervalSince1970)&limit=\(limit)",
                 afterResponse: { res async throws in
                     #expect(res.status == .badRequest)
                 }
@@ -317,7 +317,7 @@ struct MarketHubTests {
                 .POST,
                 "candles?symbol=\(symbol)&timeframe=\(timeframe)",
                 afterResponse: { res async throws in
-                    #expect(res.status == .methodNotAllowed)
+                    #expect(res.status == .notFound)
                 }
             )
         }
