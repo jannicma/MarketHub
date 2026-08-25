@@ -29,9 +29,7 @@ struct CandlesController: RouteCollection {
             throw Abort(.badRequest, reason: "limit, start, and end query parameters cannot be used all together")
         }
 
-
         let origin = req.query[String.self, at: "origin"] ?? "MEXC-PERP" //TODO: Get default from somewhere
-
         let query = DatabaseCandle.query(on: req.db)
         query.filter(\.$symbol == symbol)
         query.filter(\.$timeframe == timeframe)
